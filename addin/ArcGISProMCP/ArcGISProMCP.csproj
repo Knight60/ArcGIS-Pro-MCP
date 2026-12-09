@@ -40,10 +40,10 @@
   </PropertyGroup>
 
   <Target Name="ValidateProTarget" BeforeTargets="ResolveAssemblyReferences">
-    <Error Condition="'$(ProTargetVersion)' != '3.4' and '$(ProTargetVersion)' != '3.7'"
-           Text="ProTargetVersion must be 3.4 or 3.7." />
-    <Error Condition="('$(ProTargetVersion)' == '3.4' and '$(TargetFramework)' != 'net8.0-windows') or ('$(ProTargetVersion)' == '3.7' and '$(TargetFramework)' != 'net10.0-windows')"
-           Text="TargetFramework must match ProTargetVersion: 3.4/net8.0-windows or 3.7/net10.0-windows." />
+    <Error Condition="'$(ProTargetVersion)' != '3.4' and '$(ProTargetVersion)' != '3.7' and '$(ProTargetVersion)' != '3.8'"
+           Text="ProTargetVersion must be 3.4, 3.7 or 3.8." />
+    <Error Condition="('$(ProTargetVersion)' == '3.4' and '$(TargetFramework)' != 'net8.0-windows') or (('$(ProTargetVersion)' == '3.7' or '$(ProTargetVersion)' == '3.8') and '$(TargetFramework)' != 'net10.0-windows')"
+           Text="TargetFramework must match ProTargetVersion: 3.4/net8.0-windows, 3.7 or 3.8/net10.0-windows." />
     <GetAssemblyIdentity AssemblyFiles="@(Reference->'%(HintPath)')">
       <Output TaskParameter="Assemblies" ItemName="ProReferenceIdentity" />
     </GetAssemblyIdentity>
