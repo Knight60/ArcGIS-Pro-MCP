@@ -48,7 +48,7 @@ param(
     [switch]$Sign,
     [string]$CertificateSubject = "CN=ArcGIS MCP Add-In",
     [switch]$SkipTests,
-    [ValidateSet("3.4", "3.7")]
+    [ValidateSet("3.4", "3.7", "3.8")]
     [string]$ProTargetVersion = "3.7",
     [string]$ArcGISProDir = "$env:ProgramW6432\ArcGIS\Pro"
 )

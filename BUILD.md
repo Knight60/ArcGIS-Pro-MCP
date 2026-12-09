@@ -12,7 +12,7 @@ This page is for changing the code or producing your own build.
 
 | | Version | Notes |
 |---|---|---|
-| **ArcGIS Pro** | 3.4 or 3.7 | Matching installation/reference assemblies are required for each build profile. |
+| **ArcGIS Pro** | 3.4, 3.7 or 3.8 | Matching installation/reference assemblies are required for each build profile. |
 | **.NET SDK** | Matching Pro (see below) | `dotnet --list-sdks` |
 | **Python** | 3.10+ | Only used to generate the tool schema. |
 
@@ -31,6 +31,7 @@ assembly version and refuses mismatched references.
 |---|---|---|
 | 3.4 baseline | `net8.0-windows` | `3.4` |
 | 3.7 native | `net10.0-windows` | `3.7` |
+| 3.8 native | `net10.0-windows` | `3.8` |
 
 Esri documents forward compatibility from add-ins built for Pro 3.0–3.6 to
 3.7, with clipboard/drag-and-drop caveats. Thus a single package is possible
@@ -50,7 +51,7 @@ Building for an older Pro without editing anything:
 The directory must contain genuine matching Pro assemblies with the original
 `bin` and `bin\Extensions` layout. Obtain Pro through your licensed Esri
 installation environment. A .NET 8 SDK alone is insufficient. Only Pro 3.7
-references have been found on the current machine.
+and 3.8 references have been found on the current machine.
 
 ---
 

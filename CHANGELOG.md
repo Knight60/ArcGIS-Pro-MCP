@@ -4,6 +4,49 @@ Notable changes, newest first. Versions are the add-in version in
 `addin/ArcGISProMCP/Config.daml`, which is what the ribbon, the installer and
 the MCP handshake all report.
 
+## Unreleased
+
+### Fixed
+
+- **Named parameters for 483 tools landed in the wrong slots.**
+  `run_geoprocessing_tool` places values by the order in
+  `addin/ArcGISProMCP/Resources/gp-parameters.json`, and that file was
+  generated from `arcpy.GetParameterInfo`, which reports *tool metadata*
+  rather than the parameters the tool accepts. Where the two disagree in the
+  middle of the order, every later value shifts one place left.
+
+  `management.RepairGeometry` is the case that surfaced it. Pro repairs
+  geometries in place, so the tool takes three parameters —
+  `in_features, delete_null, validation_method` — while the metadata lists
+  four and puts a leftover `out_feature_class` third. A call passing an output
+  path had that path placed in `validation_method`, and the tool answered
+  `ERROR 000800: the value is not a member of Esri | OGC` — an error naming a
+  parameter the caller never set.
+
+  The table is now generated from each tool's function signature
+  (`inspect.signature`), which is authoritative: keyword calls written against
+  it succeed where the metadata's order fails. 775 more tools carried trailing
+  parameters the signature does not take; those were harmless — nothing
+  follows them to shift — and are gone too.
+
+  Checked with the new `scripts/check_gp_parameters.py` on ArcGIS Pro 3.8.1:
+  1877 tools, all agreeing with their signatures, 0 shifting a value's slot.
+
+### Added
+
+- **`scripts/check_gp_parameters.py`** compares the embedded order against the
+  real signatures and runs keyword-argument calls on the tools in use. Needs
+  ArcGIS Pro's Python; reports the tools whose order shifts a value.
+- **`tests/test_gp_parameters.py`** pins what can be checked without Pro: every
+  entry is a plain list of distinct names, the tools this project drives keep
+  the parameters it passes, and an in-place tool never carries an output
+  parameter.
+
+### Changed
+
+- **ArcGIS Pro 3.8 is a build target.** `ProTargetVersion` accepts `3.8`
+  alongside `3.4` and `3.7`; 3.8 targets `net10.0-windows`, like 3.7.
+
 ## 1.2.0 — 2026-11-21
 
 The released package is build `51ef0458` (SHA-256 of the unsigned package), signed
